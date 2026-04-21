@@ -92,3 +92,24 @@ def hangman(secret, guess):
         else:
             result += "_"
     return result
+
+def pig_latin(sentence):
+    vowels = "aeiou"
+    words = sentence.split()
+    result_words = []
+
+    for word in words:
+        if word[0] in vowels:
+            pig_word = word + "ay"
+        else:
+            i = 0
+            while i < len(word) and word[i] not in vowels:
+                if word[i] == "q" and i + 1 < len(word) and word[i + 1] == "u":
+                    i += 2
+                else:
+                    i += 1
+            pig_word = word[i:] + word[:i] + "ay"
+
+        result_words.append(pig_word)
+
+    return " ".join(result_words)

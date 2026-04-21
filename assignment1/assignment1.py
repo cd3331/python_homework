@@ -56,3 +56,9 @@ def grade(*args):
             return "F"
     except (TypeError, ZeroDivisionError):
         return "Invalid data was provided."
+    
+def repeat(text, count):
+    result = ""
+    for _ in range(count):
+        result += text
+    return result   

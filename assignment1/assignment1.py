@@ -62,3 +62,9 @@ def repeat(text, count):
     for _ in range(count):
         result += text
     return result   
+
+def student_scores(option, **kwargs):
+    if option == "best":
+        return max(kwargs, key=kwargs.get)
+    elif option == "mean":
+        return sum(kwargs.values()) / len(kwargs)

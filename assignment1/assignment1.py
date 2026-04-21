@@ -68,3 +68,18 @@ def student_scores(option, **kwargs):
         return max(kwargs, key=kwargs.get)
     elif option == "mean":
         return sum(kwargs.values()) / len(kwargs)
+    
+def titleize(text):
+    little_words = ["a", "on", "an", "the", "of", "and", "is", "in"]
+    words = text.split()
+    result_words = []
+
+    for i, word in enumerate(words):
+        if i == 0 or i == len(words) - 1:
+            result_words.append(word.capitalize())
+        elif word in little_words:
+            result_words.append(word)
+        else:
+            result_words.append(word.capitalize())
+
+    return " ".join(result_words)

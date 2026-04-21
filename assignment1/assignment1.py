@@ -83,3 +83,12 @@ def titleize(text):
             result_words.append(word.capitalize())
 
     return " ".join(result_words)
+
+def hangman(secret, guess):
+    result = ""
+    for letter in secret:
+        if letter in guess:
+            result += letter
+        else:
+            result += "_"
+    return result

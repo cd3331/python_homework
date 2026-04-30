@@ -80,4 +80,8 @@ def employee_find(employee_id):
 def employee_find_2(employee_id):
     matches = list(filter(lambda row: int(row[employee_id_column]) == employee_id, employees["rows"]))
     return matches
+def sort_by_last_name():
+    last_name_column = column_index("last_name")
+    employees["rows"].sort(key=lambda row: row[last_name_column])
+    return employees["rows"]
 print(employees)

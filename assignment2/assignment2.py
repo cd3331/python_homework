@@ -1,6 +1,7 @@
 import csv
 import os
 import traceback
+from datetime import datetime
 
 import custom_module
 
@@ -135,4 +136,11 @@ def create_minutes_set():
 
 
 minutes_set = create_minutes_set()
+def create_minutes_list():
+    list_from_set = list(minutes_set)
+    converted = list(map(lambda x: (x[0], datetime.strptime(x[1], "%B %d, %Y")), list_from_set))
+    return converted
+
+
+minutes_list = create_minutes_list()
 print(employees)

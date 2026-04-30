@@ -107,4 +107,25 @@ def set_that_secret(new_secret):
     custom_module.set_secret(new_secret)
 set_that_secret("open sesame")
 print(custom_module.secret)
+def read_csv_file(filename):
+    result = {}
+    rows = []
+    with open(filename, "r") as file:
+        reader = csv.reader(file)
+        for index, row in enumerate(reader):
+            if index == 0:
+                result["fields"] = row
+            else:
+                rows.append(tuple(row))
+        result["rows"] = rows
+    return result
+
+
+def read_minutes():
+    minutes1_dict = read_csv_file("../csv/minutes1.csv")
+    minutes2_dict = read_csv_file("../csv/minutes2.csv")
+    return minutes1_dict, minutes2_dict
+
+
+minutes1, minutes2 = read_minutes()
 print(employees)

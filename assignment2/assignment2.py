@@ -128,4 +128,11 @@ def read_minutes():
 
 
 minutes1, minutes2 = read_minutes()
+def create_minutes_set():
+    set1 = set(minutes1["rows"])
+    set2 = set(minutes2["rows"])
+    return set1 | set2
+
+
+minutes_set = create_minutes_set()
 print(employees)

@@ -84,4 +84,12 @@ def sort_by_last_name():
     last_name_column = column_index("last_name")
     employees["rows"].sort(key=lambda row: row[last_name_column])
     return employees["rows"]
+def employee_dict(row):
+    result = {}
+    fields = employees["fields"]
+    for index, field_name in enumerate(fields):
+        if field_name == "employee_id":
+            continue
+        result[field_name] = row[index]
+    return result
 print(employees)

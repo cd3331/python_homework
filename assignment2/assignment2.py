@@ -69,4 +69,7 @@ def column_index(column_name):
 
 
 employee_id_column = column_index("employee_id")
+def first_name(row_number):
+    first_name_column = column_index("first_name")
+    return employees["rows"][row_number][first_name_column]
 print(employees)

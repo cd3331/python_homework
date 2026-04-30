@@ -72,4 +72,9 @@ employee_id_column = column_index("employee_id")
 def first_name(row_number):
     first_name_column = column_index("first_name")
     return employees["rows"][row_number][first_name_column]
+def employee_find(employee_id):
+    def employee_match(row):
+        return int(row[employee_id_column]) == employee_id
+    matches = list(filter(employee_match, employees["rows"]))
+    return matches
 print(employees)

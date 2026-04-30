@@ -1,0 +1,33 @@
+import csv
+import traceback
+
+
+def read_employees():
+    employees_dict = {}
+    rows = []
+    try:
+        with open("../csv/employees.csv", "r") as file:
+            reader = csv.reader(file)
+            for index, row in enumerate(reader):
+                if index == 0:
+                    employees_dict["fields"] = row
+                else:
+                    rows.append(row)
+            employees_dict["rows"] = rows
+        return employees_dict
+    except Exception as e:
+        trace_back = traceback.extract_tb(e.__traceback__)
+        stack_trace = list()
+        for trace in trace_back:
+            stack_trace.append(
+                f"File : {trace[0]} , Line : {trace[1]}, Func.Name : {trace[2]}, Message : {trace[3]}"
+            )
+        print(f"Exception type: {type(e).__name__}")
+        message = str(e)
+        if message:
+            print(f"Exception message: {message}")
+        print(f"Stack trace: {stack_trace}")
+
+
+employees = read_employees()
+print(employees)

@@ -92,4 +92,10 @@ def employee_dict(row):
             continue
         result[field_name] = row[index]
     return result
+def all_employees_dict():
+    result = {}
+    for row in employees["rows"]:
+        employee_id = row[employee_id_column]
+        result[employee_id] = employee_dict(row)
+    return result
 print(employees)

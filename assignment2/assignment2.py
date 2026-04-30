@@ -2,6 +2,8 @@ import csv
 import os
 import traceback
 
+import custom_module
+
 
 def read_employees():
     employees_dict = {}
@@ -101,4 +103,8 @@ def all_employees_dict():
     return result
 def get_this_value():
     return os.getenv("THISVALUE")
+def set_that_secret(new_secret):
+    custom_module.set_secret(new_secret)
+set_that_secret("open sesame")
+print(custom_module.secret)
 print(employees)

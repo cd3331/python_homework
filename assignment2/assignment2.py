@@ -1,4 +1,5 @@
 import csv
+import os
 import traceback
 
 
@@ -98,4 +99,6 @@ def all_employees_dict():
         employee_id = row[employee_id_column]
         result[employee_id] = employee_dict(row)
     return result
+def get_this_value():
+    return os.getenv("THISVALUE")
 print(employees)

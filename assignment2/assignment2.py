@@ -143,4 +143,13 @@ def create_minutes_list():
 
 
 minutes_list = create_minutes_list()
+def write_sorted_list():
+    minutes_list.sort(key=lambda x: x[1])
+    converted = list(map(lambda x: (x[0], x[1].strftime("%B %d, %Y")), minutes_list))
+    with open("./minutes.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(minutes1["fields"])
+        for row in converted:
+            writer.writerow(row)
+    return converted
 print(employees)

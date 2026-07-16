@@ -3,7 +3,8 @@ def make_hangman(secret_word):
     guesses = []
 
     def hangman_closure(letter):
-        guesses.append(letter)
+        if letter not in guesses:
+            guesses.append(letter)
         display = ""
         for char in secret_word:
             if char in guesses:

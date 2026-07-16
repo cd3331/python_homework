@@ -21,7 +21,7 @@ def logger_decorator(func):
 # Three decorated functions
 @logger_decorator
 def say_hello():
-    print("Hello, World!")
+    return None
 
 
 @logger_decorator

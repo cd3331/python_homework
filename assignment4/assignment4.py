@@ -120,7 +120,7 @@ clean_data['Hire Date'] = pd.to_datetime(
 )
 
 # 4h. Strip whitespace and uppercase Name and Department
-clean_data['Name'] = clean_data['Name'].str.strip()
+clean_data['Name'] = clean_data['Name'].str.strip().str.upper()
 clean_data['Department'] = clean_data['Department'].str.strip().str.upper()
 print("final clean_data:")
 print(clean_data)

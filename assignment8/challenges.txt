@@ -1,0 +1,16 @@
+1. The assigned URL no longer contains the data.
+
+The assigned OWASP page has now been converted into a project landing page. Its links lead to navigation and translation pages, not the ten risks. I found and scraped the current list at https://owasp.org/Top10/2025/. This shows how changes to URLs and layouts can break scrapers.
+
+2. The list is rendered with JavaScript.
+
+A standard request did not return the links. I used Selenium and added a short wait for the page to render before reading the DOM.
+
+3. Link text turned out empty in headless mode.
+
+Using .text returned empty strings for links in the collapsed sidebar. I switched to get_attribute("textContent"), which retrieved the text regardless of visibility.
+
+4. Each risk appears twice.
+
+Each risk appears in the sidebar and the main list. I used a set to deduplicate the results by href.
+

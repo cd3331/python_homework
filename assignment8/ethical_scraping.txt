@@ -1,0 +1,37 @@
+Task 5: Ethical Web Scraping
+
+Wikipedia robots.txt
+
+https://en.wikipedia.org/robots.txt
+
+1. Which sections are restricted from crawling?
+
+Wikipedia restricts several paths that do not contain standard article content. The broadest restrictions cover /w/, /api/, /trap/, and /wiki/Special:. It also blocks specific pages related to deletion discussions, intellectual property issues, arbitration, administrative reviews, abuse reports, and other internal processes.
+
+Standard article URLs under /wiki/ are generally allowed unless a specific rule blocks them. Several named bots are also blocked from the entire site.
+
+2. Are there specific rules for certain user agents?
+
+Yes. In addition to the general User-agent: * rules, Wikipedia includes instructions for specific crawlers. Several bots that have caused problems or generated excessive traffic receive Disallow: /, which blocks them from the entire site.
+
+Wikipedia gives two of its work bots unrestricted access. It also tells SemrushBot to wait five seconds between requests.
+
+3. Why do websites use robots.txt, and how does it promote ethical scraping?
+
+A robots.txt file tells automated clients which parts of a website they should and should not request. This helps reduce unnecessary server load by directing crawlers away from expensive dynamic pages and other restricted areas.
+
+The file is advisory, so it does not technically prevent a crawler from accessing those pages. Ethical scraping means checking the file before collecting data, staying within the permitted paths, identifying the crawler honestly, limiting the request rate, and respecting responses such as 429 Too Many Requests. Abiding by these instructions respects the site’s resources and the boundaries established by its operators.
+
+Sites Scraped in This Assignment
+
+durhamcountylibrary.org
+
+For User-agent: *, only /staff/ is disallowed. This assignment does not access that path, so this portion of the scraping process complies with the general rule.
+
+The file blocks several named AI and commercial crawlers separately, including ClaudeBot, GPTBot, and CCBot. Selenium sends a standard Chrome user-agent in this assignment, so those crawler-specific rules do not match the request. However, a browser user agent should not be used intentionally to disguise a crawler or to bypass a restriction.
+
+durhamcounty.bibliocommons.com
+
+This is the site that get_books.py queries actually. Its User-agent: * section contains Disallow: /, which tells all automated clients not to crawl any part of the site, including the /v2/search page.
+
+This request therefore does not comply with the site’s robots.txt file. Although the assignment made only one request to one page and created minimal server load, its limited scope does not override the restriction. In a production project, the ethical approach would be to stop, request permission, or use an official API. I am documenting the conflict clearly rather than presenting the scrape as compliant.
